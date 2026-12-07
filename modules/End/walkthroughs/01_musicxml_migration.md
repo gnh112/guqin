@@ -1,37 +1,37 @@
-# 从 ODD MEI XML 迁移至 MusicXML 工作总结
+# Migration from ODD MEI XML to MusicXML
 
-我已经完成了所有预先设计的迁移与重构任务。
+All previously planned migration and refactoring tasks are complete.
 
-## 已完成的更改项 (Changes Made)
+## Changes Made
 
-1. **后端架构：移除 ODD MEI 协议替换为 MusicXML 3.1**
-   - 删除了 `backend/pipeline/odd_xml_encoder.py`，并创建了 `backend/pipeline/musicxml_encoder.py`。
-   - 新脚本中自动生成合乎标准的 `score-partwise` 标签，为每个音符 `<note>` 根据简谱数字精准分配 `<step>` 级映射（如 `5` 映射为 `G`）。
-   - 将原 ODD 自定义结构展平并植入 `<lyrics>`：
-     - `<lyric number="1">`：写入**右手技法**
-     - `<lyric number="2">`：写入**弦序**
-     - `<lyric number="3">`：写入**徽位**
-     - `<lyric number="4">`：写入**左手技法**
-   - 调整了 `app.py` 的路由及其自带的 Mock 数据，修改了 `todo.md` 等相关预留文档规范说明，移除了过期的 `lxml` 强制 `odd.rng` 校验需求。
-   
-2. **前端架构：适配标准 MusicXML DOM 解析及渲染**
-   - 删除了受特定业务逻辑局限的 `OddXmlScoreRenderer.vue`。
-   - 创建并导入了 `MusicXmlScoreRenderer.vue`，用 DOMParser 替代正则或是外部引擎方案深入接管原生的 XML 解析。
-   - 能够基于标准 `<step>` 节点恢复首行简谱呈现，并遍历 `<lyric>` 获取各编号对应属性，最终还原为视觉排版的古琴排位（指、徽、弦、法等）。
-   - 统一修订了 `App.vue` 中的状态字段名如 `meiOddXml` -> `musicXml` 与对应界面提示语。
+1. **Backend: replace the ODD MEI protocol with MusicXML 3.1**
+   - Deleted `backend/pipeline/odd_xml_encoder.py` and created `backend/pipeline/musicxml_encoder.py`.
+   - The new script generates standard `score-partwise` markup and maps each `<note>` to a precise `<step>` according to the numbered-notation digit (e.g. `5` maps to `G`).
+   - Flattened the former ODD custom structure into `<lyrics>`:
+     - `<lyric number="1">`: **right-hand technique**
+     - `<lyric number="2">`: **string number**
+     - `<lyric number="3">`: **hui position**
+     - `<lyric number="4">`: **left-hand technique**
+   - Adjusted the routes and bundled mock data in `app.py`, updated the reserved-spec documentation such as `todo.md`, and removed the outdated `lxml` validation against `odd.rng`.
 
-## 验证与测试 (Validation Results)
+2. **Frontend: parse and render standard MusicXML DOM**
+   - Deleted the business-specific `OddXmlScoreRenderer.vue`.
+   - Created and imported `MusicXmlScoreRenderer.vue`, using DOMParser instead of regex or an external engine for native XML parsing.
+   - Restores the numbered-notation first line from standard `<step>` nodes and walks `<lyric>` to collect each numbered attribute, reconstructing the visual guqin layout (finger, hui, string, technique).
+   - Renamed state fields in `App.vue`, e.g. `meiOddXml` -> `musicXml`, along with the corresponding UI text.
 
-- 已运行过内部的 Python Syntax 编译器检查以确保未引入缩排及包引用错误。
-- 本地基于生成的 `<note>` XML 代码片段经过断言检验能准确输出四行 `lyric` 数据。 
+## Validation Results
 
-### 接下来，按下列步骤进行联调确认：
+- Ran the internal Python syntax check to ensure no indentation or import errors were introduced.
+- Assertion checks on the generated `<note>` XML fragments confirm that four rows of `lyric` data are emitted correctly.
 
-1. **启动后端**：`cd f:\AIcharacter\End\backend`，然后运行 `python app.py`（启动于 5000 端口）。
-2. **启动前端**：新开终端 `cd f:\AIcharacter\End\frontend`，使用 `npm run dev` 启动 Vite 服务器。
-3. **前端预览测试**：访问提供的本地地址，并在右上角点击**[加载 Mock XML 并渲染]**按钮以一键请求修改后的 MusicXML Fake 数据。您应能在右半区一览全貌，看见由系统完美解构并堆叠的四部分古琴减字信息。
+### Next, verify the integration:
 
-## 成功渲染验证截图
+1. **Start the backend**: `cd f:\AIcharacter\End\backend`, then run `python app.py` (listens on port 5000).
+2. **Start the frontend**: in a new terminal, `cd f:\AIcharacter\End\frontend` and run `npm run dev` to start the Vite server.
+3. **Preview in the frontend**: open the local address and click **[Load Mock XML and render]** in the top-right corner to request the modified MusicXML fake data. The right-hand pane should show the four layers of guqin jianzi information correctly parsed and stacked.
 
-前端组件成功解析 MusicXML 四个层级的 lyric 元素并实现了完美的水平排版，包含高低音、增时线、减时线（八分/十六分音符下划线）和小节线：
-![综合简谱全元素验证截图](./images/final_rendered_result.png)
+## Screenshot of successful rendering
+
+The frontend component successfully parses the four levels of MusicXML lyric elements and lays them out horizontally, including high/low notes, augmentation dots, diminishing lines (eighth/sixteenth-note underlines), and bar lines:
+![Full numbered-notation validation screenshot](./images/final_rendered_result.png)

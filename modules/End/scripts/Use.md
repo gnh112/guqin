@@ -1,83 +1,83 @@
-# scripts 使用说明
+# scripts usage
 
-本目录提供了一个自动提交并推送到 GitHub 的脚本：
+This directory provides a script that commits and pushes to GitHub automatically:
 
 - `git-sync.ps1`
 
-## 1. 脚本功能
+## 1. What the script does
 
-`git-sync.ps1` 会自动执行以下步骤：
+`git-sync.ps1` performs the following steps:
 
-1. 检查当前目录是否在 Git 仓库内
+1. Check that the current directory is inside a Git repository
 2. `git add -A`
-3. 检查是否有改动（没有改动就退出）
-4. 检查暂存区是否有超大文件（默认拦截 `>=100MB`）
-5. `git commit -m "<你的提交说明>"`
-6. `git push origin <当前分支>`
+3. Check whether there are changes (exit if none)
+4. Check the staging area for oversized files (blocks `>=100MB` by default)
+5. `git commit -m "<your commit message>"`
+6. `git push origin <current branch>`
 
-## 2. 日常使用（推荐）
+## 2. Daily use (recommended)
 
-在项目根目录执行：
+From the project root:
 
 ```powershell
 git sync
 ```
 
-说明：
+Notes:
 
-- `git sync` 是已配置好的 Git 别名
-- 会调用 `scripts/git-sync.ps1` 自动完成提交与推送
-- 运行后会提示你输入“提交说明”，输入后回车即可继续
+- `git sync` is a preconfigured Git alias
+- It calls `scripts/git-sync.ps1` to commit and push automatically
+- It prompts for a "commit message"; press Enter after typing to continue
 
-也支持直接传入说明（可选）：
-
-```powershell
-git sync "本次更新说明"
-```
-
-## 3. 常用参数
-
-- `-PullFirst`：提交前先执行 `git pull --rebase origin <当前分支>`
-- `-NoPush`：只提交不推送
-- `-MaxFileSizeMB`：设置大文件拦截阈值（默认 `100`）
-
-示例：
+You can also pass the message directly (optional):
 
 ```powershell
-# 只提交，不推送
-git sync "临时提交" -NoPush
-
-# 提交前先 pull 一次
-git sync "本地改动" -PullFirst
-
-# 将拦截阈值调成 120MB（不建议超过 GitHub 限制）
-git sync "更新" -MaxFileSizeMB 120
+git sync "update description"
 ```
 
-## 4. 不用别名时的调用方式
+## 3. Common parameters
 
-如果你不想用别名，也可以直接运行：
+- `-PullFirst`: run `git pull --rebase origin <current branch>` before committing
+- `-NoPush`: commit only, do not push
+- `-MaxFileSizeMB`: set the large-file block threshold (default `100`)
+
+Examples:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1 "本次更新说明"
+# Commit only, no push
+git sync "temporary commit" -NoPush
+
+# Pull once before committing
+git sync "local changes" -PullFirst
+
+# Raise the block threshold to 120MB (not recommended beyond GitHub's limit)
+git sync "update" -MaxFileSizeMB 120
 ```
 
-## 5. 首次克隆后（新机器）需要做的事
+## 4. Calling without the alias
 
-如果你在新电脑上克隆仓库，建议先执行一次别名配置：
+If you do not want to use the alias, run the script directly:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1 "update description"
+```
+
+## 5. First clone on a new machine
+
+When you clone the repository on a new computer, configure the alias once:
 
 ```powershell
 git config alias.sync "!pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1"
 ```
 
-然后就可以继续使用：
+Then continue using:
 
 ```powershell
-git sync "本次更新说明"
+git sync "update description"
 ```
 
-## 6. 常见提示
+## 6. Common messages
 
-- 提示 `没有可提交的改动。`：说明当前没有文件变化，属于正常情况。
-- 提示大文件拦截：请将模型权重等大文件移出提交，或加入 `.gitignore`。
-- 推送失败提示认证问题：请确认本机已配置并可用 GitHub SSH Key。
+- "Nothing to commit": no files changed, which is normal.
+- Large-file block: move large files such as model weights out of the commit, or add them to `.gitignore`.
+- Push authentication failure: make sure a working GitHub SSH key is configured on this machine.

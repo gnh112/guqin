@@ -1,62 +1,62 @@
-# 知识图谱构建
+# Knowledge Graph Construction
 
-相关代码位于`KG_construct.rar`压缩包中，说明如下：
+The related code lives in the `KG_construct.rar` archive; details below.
 
-## 抽取代码
-- `gu_batch.py`：需要设置输入输出文件夹、提示词路径和模型密钥
+## Extraction code
+- `gu_batch.py`: set the input/output folders, prompt path, and model key
 
-## 爬取代码
-- `Content_sp.py`：需要设置代理，输出为json格式数据
+## Crawling code
+- `Content_sp.py`: configure a proxy; output is JSON data
 
-## 数据转换
-- `transfer_to_textIntegrity.py`：将json转为结构化文本
+## Data conversion
+- `transfer_to_textIntegrity.py`: convert JSON to structured text
 
-## 数据目录（data）
-1. `links_data.csv`：所有爬取的链接路径
-2. `Raw Data`原始数据：
-   - `InfoTables`（结构化数据）
-   - `WikiTables`（半结构化数据） 
-   - `textsIntegrity`（非结构化数据）
-3. `prompt`提示词：
-   - `system prompt.txt`（非结构化数据提示词）
-   - `WikiTable Prompt`（半结构化数据提示词）
-4. `data_total`：最终处理完成的实体、属性和关系三元组
-5. `entities_ultimate`：按类别分类的实体
-6. `relation_id`：按类别和实体编号整理的关系列表
-7. `mysql数据库.txt`：MySQL数据库设计文件
+## Data directory (data)
+1. `links_data.csv`: all crawled link paths
+2. `Raw Data` raw data:
+   - `InfoTables` (structured data)
+   - `WikiTables` (semi-structured data)
+   - `textsIntegrity` (unstructured data)
+3. `prompt` prompts:
+   - `system prompt.txt` (unstructured-data prompt)
+   - `WikiTable Prompt` (semi-structured-data prompt)
+4. `data_total`: the final processed entity, attribute, and relation triples
+5. `entities_ultimate`: entities grouped by category
+6. `relation_id`: relation lists organized by category and entity id
+7. `mysql数据库.txt`: MySQL database design file
 
-> 需将`relation_id`和`entities_ultimate`的数据导入Neo4j
+> Import the `relation_id` and `entities_ultimate` data into Neo4j
 
-# 可视化系统
+# Visualization System
 
-系统代码位于`GQ_sys.rar`压缩包中：
+The system code lives in the `GQ_sys.rar` archive:
 
-## 后端（Flask）
-- 代码位于`app`文件夹
-- 配置文件：`app/config`
+## Backend (Flask)
+- Code is in the `app` folder
+- Configuration file: `app/config`
 
-### 需要配置：
-1. 安全密钥
-2. Neo4j图数据库账号密码
-3. MySQL账号、密码和数据库路径
-4. 邮件服务配置（用于找回密码功能）：
-   - SMTP服务器
-   - 发件邮箱
-   - 邮箱授权码
+### Required configuration:
+1. Secret key
+2. Neo4j graph database username and password
+3. MySQL account, password, and database path
+4. Mail service configuration (for password recovery):
+   - SMTP server
+   - Sender address
+   - Mail authorization code
 
-## 前端（Vue）
-- 代码位于`frontend`文件夹
+## Frontend (Vue)
+- Code is in the `frontend` folder
 
-## 服务启动
-### 数据库服务：
-1. Neo4j服务
-2. MySQL服务  
-3. Redis服务
+## Starting the services
+### Database services:
+1. Neo4j service
+2. MySQL service
+3. Redis service
 
-### 后端启动：
-在项目根目录运行`python run.py`
+### Start the backend:
+Run `python run.py` from the project root
 
-### 前端启动：
-在`frontend`目录运行`npm run dev`
+### Start the frontend:
+Run `npm run dev` in the `frontend` directory
 
-> 注意：先启动后端服务，再启动前端服务。系统运行在前端服务器`http://localhost:5173/`
+> Note: start the backend first, then the frontend. The system runs at `http://localhost:5173/`

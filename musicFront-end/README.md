@@ -1,12 +1,12 @@
 # guqin-app
 
-古琴数字化平台用户端，面向学习者与普通用户，提供谱面识别、编辑转写、知识展示、音频打谱和曲库浏览等功能。
+User-facing app of the Guqin Digitalization Platform. It serves learners and general users with score recognition, editing and transcription, knowledge presentation, audio-to-score generation, and a piece library.
 
-## 项目简介
+## Overview
 
-本项目是古琴数字化平台的前台应用，聚焦古琴内容展示与交互式学习体验，覆盖减字谱辅助理解、音频分析、知识可视化和曲目浏览等核心场景。
+This is the frontend application of the Guqin Digitalization Platform, focused on guqin content presentation and an interactive learning experience. It covers assisted reading of jianzipu (guqin tablature), audio analysis, knowledge visualization, and piece browsing.
 
-## 技术栈
+## Tech stack
 
 - Vue 3
 - Vite
@@ -15,43 +15,43 @@
 - Tailwind CSS 4
 - Tone.js
 
-## 关联仓库
+## Related repositories
 
-| 仓库 | 说明 |
+| Repository | Description |
 | --- | --- |
-| [guqin-backend](https://github.com/jiangyi3265/guqin-backend) | 后端服务，提供统一 API、权限、业务数据管理 |
-| [guqin-admin](https://github.com/jiangyi3265/guqin-admin) | 管理后台，面向运营与内容维护 |
-| [guqin-app](https://github.com/jiangyi3265/guqin-app) | 用户端，面向古琴学习、打谱与内容展示 |
+| [guqin-backend](https://github.com/jiangyi3265/guqin-backend) | Backend service providing the unified API, permissions, and business data management |
+| [guqin-admin](https://github.com/jiangyi3265/guqin-admin) | Admin console for operations and content maintenance |
+| [guqin-app](https://github.com/jiangyi3265/guqin-app) | User-facing app for guqin learning, score transcription, and content presentation |
 
-## 快速启动
+## Quick start
 
-### 1. 环境准备
+### 1. Prerequisites
 
 - Node.js 20+
 - npm 10+
 
-### 2. 安装依赖
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. 启动开发环境
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 4. 构建生产版本
+### 4. Production build
 
 ```bash
 npm run build
 ```
 
-如需调用后端接口，请先启动 `guqin-backend` 并确认前端接口地址配置正确。
+To call the backend APIs, start `guqin-backend` first and make sure the frontend API base URL is configured correctly.
 
-## 简历描述
+## Resume blurb
 
-可用于简历中的项目表述：
+A project description you can use on a resume:
 
-> 负责古琴数字化平台用户端开发，基于 Vue 3 + Vite 构建交互式前台应用，实现谱面识别、编辑转写、知识展示、音频打谱与曲库浏览等功能，提升古琴学习与内容数字化体验。
+> Developed the user-facing app of the Guqin Digitalization Platform, building an interactive frontend with Vue 3 + Vite that delivers score recognition, editing and transcription, knowledge presentation, audio-to-score generation, and a piece library, improving the guqin learning and content digitization experience.
