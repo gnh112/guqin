@@ -1,0 +1,75 @@
+# ===== 依赖与虚拟环境 =====
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== 构建产物 =====
+target/
+dist/
+build/
+out/
+*.jar
+*.war
+*.class
+
+# ===== 模型权重（单个 100MB+，GitHub 会直接拒绝）=====
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+**/Yolo/weights/
+
+# ===== 二进制 / 安装包 =====
+*.msi
+*.exe
+*.dll
+*.pyd
+*.so
+*.lib
+*.pdb
+
+# ===== 嵌套仓库备份 =====
+**/.git/
+**/.git_bak/
+
+# ===== 运行时数据 =====
+dump.rdb
+*.log
+logs/
+**/backend/static/uploads/
+**/uploads/
+
+# ===== 密钥 / 本地环境变量 =====
+**/GQ_sys/.env
+**/backend/.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# ===== 编辑器 / 系统 =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.iml
+*.swp
+
+# ===== 根目录临时截图 =====
+captcha*.jpg
+
+# ===== 测试可视化产物（由脚本生成，不入库）=====
+modules/End/test/**/*.png
+modules/End/test/**/*.jpg
+!modules/End/test/**/testpicture-1.jpg
+modules/End/walkthroughs/*.png

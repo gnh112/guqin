@@ -1,0 +1,44 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+
+# Virtual environments
+.venv/
+venv/
+backend/venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime artifacts
+backend/static/uploads/
+*.log
+Yolo/weights/
+
+# Local thesis/support archives
+论文支持/
+周日志/
+paper_assets/
+相关文档/
+thesis_materials_*/
+test/case_selection_*/
+test/page_case_statistics_*/
+test/run_page_case_statistics_*.py
+
+# Secrets / env
+.env
+.env.*

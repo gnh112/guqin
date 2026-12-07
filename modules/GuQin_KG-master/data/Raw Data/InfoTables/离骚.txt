@@ -1,0 +1,1 @@
+{'繁体字': '離騷', '标音': '标音官话（现代标准汉语）-威妥玛拼音Li2-sao1-国际音标[lǐsɑ́ʊ]-国语罗马字Li-sau闽语-台语罗马字Lī-so粤语-国际音标[lȅisóu]-粤拼Lei4-sou1-耶鲁拼音Lèih-sōu中古汉语-中古汉语Lje-sawLi2-sao1[lǐsɑ́ʊ]Li-sauLī-so[lȅisóu]Lei4-sou1Lèih-sōuLje-saw', '-威妥玛拼音': 'Li2-sao1', '-国际音标': '[lȅisóu]', '-国语罗马字': 'Li-sau', '-台语罗马字': 'Lī-so', '-粤拼': 'Lei4-sou1', '-耶鲁拼音': 'Lèih-sōu', '-中古汉语': 'Lje-saw'}
